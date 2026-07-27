@@ -3,7 +3,7 @@ import os
 
 class ItemDisplayManager:
     def __init__(self):
-        # List of stream that are webradio
+        # List of stream witch are webradio
         self.__var_stream_item_list: list[RadioItem] = []
 
     def set_stream_item_list(self, par_list: list[RadioItem]):
@@ -25,8 +25,10 @@ class ItemDisplayManager:
         var_obj_item.file = par_song['file']
         if var_obj_item.file.startswith("http://") or var_obj_item.file.startswith("https://"):
             var_obj_item.title = par_song['title'] if 'title' in par_song else ""
+            var_obj_item.mr_is_stream = "True"
         else:
             var_obj_item.title = par_song['title'] if 'title' in par_song else os.path.basename(par_song['file']).split('.')[0]
+            var_obj_item.mr_is_stream = "False"
         var_obj_item.name = par_song['name'] if 'name' in par_song else ""
         var_obj_item.album = par_song['album'] if 'album' in par_song else ""
         var_obj_item.artist = par_song['artist'] if 'artist' in par_song else ""

@@ -25,12 +25,30 @@ class RadioPlayer:
         self.__var_mpd_client: MPDClient = par_radio_connection.get_mpd_client()
     
     def toggle_play_pause(self):
+        """ If local file song is played then pause it. 
+        If stream is played then it is stopped.
+        If player is in pause or stopped, then play current song at her current position.
+        """
         try:
             var_dict_status = self.__var_mpd_client.status()
-            if var_dict_status['state'] == "stop":
+
+            if var_dict_status['state'] == "stop" or var_dict_status['state'] == "pause":
                 self.__var_mpd_client.play();
-            else:
-                self.__var_mpd_client.pause()
+            elif var_dict_status['state'] == "play":
+                # Get if current song is stream
+                var_current_is_stream = False
+                var_songs_list = self.__var_mpd_client.playlistid(var_dict_status['songid'])
+                if len(var_songs_list)>0:
+                    if var_songs_list[0]['file'].startswith("http://") or var_songs_list[0]['file'].startswith("https://"):
+                        var_current_is_stream = True
+
+                # If current song is stream then stop playing
+                if var_current_is_stream:
+                    self.__var_mpd_client.stop()
+                # Else pausing player
+                else:
+                    self.__var_mpd_client.pause()
+
         except Exception as e:
             raise RadioPlayerError("Error when toggling player state.") from e
 
@@ -76,7 +94,7 @@ class RadioPlayer:
     
     def next(self) -> bool:
         """Set next song to be played. Return True if going to next song is done, and
-        return False if is not possible.
+        return False if it is not possible.
 
         Raises:
             RadioPlayerError: Exception raised if an unexpected error occurs. 

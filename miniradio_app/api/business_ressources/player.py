@@ -146,6 +146,7 @@ def setup_routes(app: bottle.Bottle, url_api_root: str, par_obj_radio_player: Ra
                         "artist" : var_obj_radio_queue_item.queued_item.artist,
                         "album" : var_obj_radio_queue_item.queued_item.album,
                         "file" : var_obj_radio_queue_item.queued_item.file,
+                        "mr_is_stream" : var_obj_radio_queue_item.queued_item.mr_is_stream,
                         "mr_stream_name" : var_obj_radio_queue_item.queued_item.mr_stream_name,
                         "mr_playlist_index" : var_obj_radio_queue_item.queued_item.mr_playlist_index,
                         "mr_playlist_name" : var_obj_radio_queue_item.queued_item.mr_playlist_name
