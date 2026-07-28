@@ -49,6 +49,8 @@ It uses 2 pythons modules :
 
 # Setup Miniradio
 
+The procedure described below assumes that MPD is installed and running on your server.
+
 ## Installation
 1. Create your MiniRadio folder
 `mkdir <your path>/MiniRadio`
