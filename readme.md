@@ -1,5 +1,45 @@
+# Features
+The main objectives of this MPD client are
+* A modern and simple user interface like physical living room audio player.
+* A good management of webradio with collection.
+* A simple capability to browse and listen a local library of mp3 files.
+* A capability to use in living room player or in headless vintage radio.
+
+## API
+* Player
+	* Player control (play, stop, pause, previous, next)
+	* Get current status
+	* Volume control
+* Queue (current songs waiting for playing)
+	* Clear queue
+	* Get queue content
+	* Delete one sonf from queue
+* Playlist (or radio collection)
+	* Get one (all) playlist(s)
+	* Get playlist content
+	* Add one playlist (or one item of a playlist) in queue
+* Folder
+	* Get one (all) folder(s) of you local library.
+	* Add one folder  (or one item of a folder) in queue
+* Launch database refresh
+
+## WebApp
+This webapp is responsible for using it in desktop browser, mobile browser or as PWA.
+* Player control with queue management
+
+![Player control snapshot](readme.ress/snapshot_1.png "Player control with queue")
+
+* Using radios
+
+![Radios snapshot](readme.ress/snapshot_2.png "Using radio with radios library")
+
+* Using folders
+
+![Folders snapshot](readme.ress/snapshot_3.png "Using folders with library")
+
+
 # Architecture
-![Architecture schema](architecture.svg "MiniRadio Architecture")
+![Architecture schema](readme.ress/architecture.svg "MiniRadio Architecture")
 
 MiniRadio requires a functional and properly configured MPD server with access to your MP3 file library and your playlists.
 
@@ -7,7 +47,7 @@ It uses 2 pythons modules :
 * API framework Bottle : https://bottlepy.org/docs/dev/
 * Python client library for MPD : https://pypi.org/project/python-mpd2/
 
-# Using Miniradio
+# Setup Miniradio
 
 ## Installation
 1. Create your MiniRadio folder
