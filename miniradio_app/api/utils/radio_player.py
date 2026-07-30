@@ -19,6 +19,8 @@ class RadioPlayerStatus:
         self.queue_version: int = 0
         self.db_refreshing: bool = False
         self.volume: int = None
+        self.duration: str = ""
+        self.elapsed: str = ""
 
 class RadioPlayer:  
     def __init__(self, par_radio_connection: RadioConnection):
@@ -87,6 +89,15 @@ class RadioPlayer:
                 var_player_status.volume = int(var_dict_status['volume'])
             else:
                 var_player_status.volume = 0
+            if 'duration' in var_dict_status:
+                var_player_status.duration = str(round(float(var_dict_status['duration'])))
+            else:
+                var_player_status.duration = ""
+            if 'elapsed' in var_dict_status:
+                var_player_status.elapsed = str(round(float(var_dict_status['elapsed'])))
+            else:
+                var_player_status.elapsed = ""
+            
         except Exception as e:
             raise RadioPlayerError("Error when getting player status.") from e
             
@@ -163,4 +174,16 @@ class RadioPlayer:
         try:
             self.__var_mpd_client.setvol(par_range)
         except Exception as e:
-            raise RadioPlayerError("Error when changing volume.") from e        
+            raise RadioPlayerError("Error when changing volume.") from e
+
+    def seekcur(self, par_position: int):
+        """
+        Seeks to the position TIME (in seconds) in current playing song.
+        """
+        if (par_position < 0):
+            raise ValueError("Error when seeking to a position. Position can't be inferior to 0.")
+
+        try:
+            self.__var_mpd_client.seekcur(par_position)
+        except Exception as e:
+                    raise RadioPlayerError("Error when seeking to a position.") from e

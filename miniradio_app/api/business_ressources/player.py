@@ -119,6 +119,14 @@ def setup_routes(app: bottle.Bottle, url_api_root: str, par_obj_radio_player: Ra
                         "methods" : "GET, POST",
                         "description" : "Allow to manipulate sound volume. If no parameter is provided, return current volume range (0-100).",
                         "action=set-range&range=<xxx>" : "Change volume range to <xxx> value. This value must be between 0 and 100.",
+                    },
+                    {
+                        "name" : "Position",
+                        "uri" : url_api_root + "/player/position",
+                        "url" : bottle.request.url.strip("/") + "/position",
+                        "methods" : "GET, POST",
+                        "description" : "Allow to seek position in current song. If no parameter is provided, return current elapsed time since begining and duration of current song (in seconds).",
+                        "action=seek&value=<xxx>" : "Seek position in current song. The value must be between 0 and duration of current song (in seconds).",
                     }
                 ]
             }
@@ -163,7 +171,9 @@ def setup_routes(app: bottle.Bottle, url_api_root: str, par_obj_radio_player: Ra
                 "duration" : var_status.duration,
                 "queue_version" : var_status.queue_version,
                 "db_refreshing" : "true" if var_status.db_refreshing else "false",
-                "volume" : var_status.volume
+                "volume" : var_status.volume,
+                "duration" : var_status.duration,
+                "elapsed" : var_status.elapsed
             }
             var_return_json = RadioUtils.generate_return_dict(True, var_status_dict)
         except Exception as e:
@@ -177,8 +187,6 @@ def setup_routes(app: bottle.Bottle, url_api_root: str, par_obj_radio_player: Ra
     @app.route(url_api_root + '/player/volume', method=['GET','POST'])
     def volume():
         var_return_json = {}
-
-        logging.error("Test")
 
         posted_data = bottle.request.json
         if(posted_data is None):
@@ -220,6 +228,66 @@ def setup_routes(app: bottle.Bottle, url_api_root: str, par_obj_radio_player: Ra
             # Make result
             var_status_dict = {
                 "volume" : var_status.volume
+            }
+            var_return_json = RadioUtils.generate_return_dict(True, var_status_dict)
+
+        return var_return_json
+
+    @app.route(url_api_root + '/player/position/', method=['GET','POST'])
+    @app.route(url_api_root + '/player/position', method=['GET','POST'])
+    def position():
+        var_return_json = {}
+
+        posted_data = bottle.request.json
+        if(posted_data is None):
+            posted_data = {}
+
+        # Get parameter action
+        var_action = ""
+        if("action" in posted_data):
+            var_action = posted_data.get('action')
+        else:
+            var_param_action = bottle.request.params.get("action")
+            if(var_param_action is not None):
+                var_action = var_param_action
+
+        # Get parameter value
+        var_value = 0
+        try:
+            if("value" in posted_data):
+                var_value = int(posted_data.get('value'))
+            else:
+                var_param_value = bottle.request.params.get("value")
+                if(var_param_value is not None):
+                    var_value = int(var_param_value)
+        except ValueError as e:
+            var_error_message = "Error. Value is not in correct range."
+            logging.error(f"{var_error_message} : {traceback.format_exc()}")
+            bottle.abort(500,var_error_message)
+
+        # If action is "seek"
+        if var_action == "seek":
+            try:
+                par_obj_radio_player.seekcur(var_value)
+                var_return_json = RadioUtils.generate_return_dict(True)
+            except ValueError as e:
+                var_error_message = "Error when seeking in current song. Value is not in correct range."
+                logging.error(f"{var_error_message} : {traceback.format_exc()}")
+                bottle.abort(500,var_error_message)
+            except Exception as e:
+                var_error_message = "Error when seeking in current song."
+                logging.error(f"{var_error_message} : {traceback.format_exc()}")
+                bottle.abort(500,var_error_message)
+        # If there is no action or an invalid action, then getting elapsed time in second from beginning
+        else:
+            # Get status
+            var_status = par_obj_radio_player.get_status()
+
+
+            # Make result
+            var_status_dict = {
+                "duration" : var_status.duration,
+                "elapsed" : var_status.elapsed
             }
             var_return_json = RadioUtils.generate_return_dict(True, var_status_dict)
 

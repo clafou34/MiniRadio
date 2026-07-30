@@ -48,6 +48,7 @@ function volumeSliderOnChange(parValue) {
 
 function volumeSliderOnInput(parValue) {
     volumeAdjustTrack();
+    volumeSetPlayerVolume(parValue);
 }
 
 /**

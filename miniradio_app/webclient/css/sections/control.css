@@ -31,7 +31,7 @@
     padding: 0;
     display: grid;
     grid-auto-flow: column;
-    grid-template-columns: 2.2rem 2.2rem auto;
+    grid-template-columns: 2.2rem 2.2rem 2.2rem auto;
     column-gap: 3px;
 }
 
@@ -75,6 +75,49 @@ div#control-next > button {
 #control-settings > button {
     background-image: url('../../img/settings-green.svg');
     border-radius: 5px;
+}
+
+#control-progress {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas:
+        'progressBar progressBar progressBar'
+        'elapsed . duration';
+    margin-left: 10px;
+    margin-top: 0.2rem;
+}
+
+#song-progressbar {
+    grid-area: progressBar;
+    border-color: var(--display-text-border-color);
+    border-width: 2px;
+    border-style: solid;
+    height: 14px;
+    width: 100%;
+    background-color: var(--btn-background-color);
+    border-radius: 5px;
+}
+
+#song-progression {
+    height: 10px;
+    background-color: var(--slider-track-color);
+    border-radius: 3px;
+}
+
+#control-progress > span {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+}
+
+#song-elapsed {
+    grid-area: elapsed;
+    justify-self: left;
+}
+
+#song-duration {
+    grid-area: duration;
+    justify-self: right;
 }
 
 #current-item-display {

@@ -1,6 +1,16 @@
 // Current queue version for detect modification
 var control_queue_version = 0;
 
+// Current song progression is second. 
+var current_song_duration = "";
+var current_song_elapsed = "";
+
+// Current time (in second) since last status management
+var time_between_status_management = 0;
+
+// Current player state 
+var current_player_state = "";
+
 /************************************
  * 
  *  Event manager at page loading.
@@ -8,7 +18,18 @@ var control_queue_version = 0;
  ************************************/
 function controlOnLoad() {
     controlManageStatus();
-    window.setInterval(controlManageStatus, 3000);
+    window.setInterval(controlOnEachSecond, 1000);
+}
+
+function controlOnEachSecond() {
+    time_between_status_management = time_between_status_management +1;
+    if (time_between_status_management>=3) {
+        controlManageStatus();
+    }
+    else {
+        if (current_player_state == "play")
+            controlShowSongTime(time_between_status_management);
+    }
 }
 
 function controlBtnPreviousOnClick() {
@@ -91,11 +112,16 @@ function controlManageStatus() {
                         throw new Error('Status not in returned payload.');
                     };
                 };
+                time_between_status_management = 0;
             };
         });
 }
 
 function controlShowStatus(parStatusJson) {
+
+    // Save current state
+    if (parStatusJson.state)
+        current_player_state = parStatusJson.state;
 
     // Update play/pause icon
     if (parStatusJson.state) {
@@ -156,11 +182,36 @@ function controlShowStatus(parStatusJson) {
             volumeSetPosition(varIntVolume);
     }
 
+    // Set progression 
+    current_song_duration = parStatusJson.duration;
+    current_song_elapsed = parStatusJson.elapsed;
+    controlShowSongTime();
+
     // Check the current item in queue
     queueCheckCurrentItem();
 }
 
+function controlShowSongTime(par_add_int_elapsed = 0) {
+    if ((!isNaN(current_song_duration) && !isNaN(current_song_elapsed)) && current_song_duration!="" && current_song_elapsed!="") {
+        int_current_song_duration = parseInt(current_song_duration);
+        int_current_song_elapsed = parseInt(current_song_elapsed) + par_add_int_elapsed;
+        if (int_current_song_elapsed>int_current_song_duration)
+            int_current_song_elapsed = int_current_song_duration;
 
+        document.getElementById("song-progression").style.width = ((int_current_song_elapsed * 100) / int_current_song_duration).toString() + "%";
+
+        str_current_song_duration = (Math.trunc(int_current_song_duration/60)).toString().padStart(2, '0') + ":" + (int_current_song_duration%60).toString().padStart(2, '0');
+        document.getElementById("song-duration").innerText = str_current_song_duration;
+
+        str_current_song_elapsed = (Math.trunc(int_current_song_elapsed/60)).toString().padStart(2, '0') + ":" + (int_current_song_elapsed%60).toString().padStart(2, '0');
+        document.getElementById("song-elapsed").innerText = str_current_song_elapsed;
+    }
+    else {
+        document.getElementById("song-duration").innerText = "00:00";
+        document.getElementById("song-elapsed").innerText = "00:00";
+        document.getElementById("song-progression").style.width = "0%";
+    }
+}
 
 
 

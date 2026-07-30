@@ -20,4 +20,10 @@ class RadioRootApp:
                 url_api = RadioApiApp.get_path()
                 )
 
+        @app.route('/img/<filepath:path>')
+        def root_img_file(filepath):
+            return bottle.static_file(
+                filepath,
+                root=(os.path.join(os.path.dirname(os.path.abspath(__file__)) , "img"))
+                )
                 
