@@ -31,7 +31,9 @@
     padding: 0;
     display: grid;
     grid-auto-flow: column;
-    grid-template-columns: 2.2rem 2.2rem 2.2rem auto;
+    grid-template-columns: 2.2rem 2.2rem 2.2rem 10px auto;
+    grid-template-areas:
+        'controlPreviousBtnArea controlPlayPauseBtnArea controlNextBtnArea controlSpaceArea controlProgressBarArea';
     column-gap: 3px;
 }
 
@@ -47,10 +49,18 @@
 
 }
 
+div#control-previous {
+    grid-area: controlPreviousBtnArea;
+}
+
 div#control-previous > button {
     background-image: url('../../img/previous-green.svg');
     border-top-left-radius: 5px;
     border-bottom-left-radius: 5px;
+}
+
+div#control-play-pause {
+    grid-area: controlPlayPauseBtnArea;
 }
 
 div#control-play-pause > button.control-play-btn {
@@ -59,6 +69,10 @@ div#control-play-pause > button.control-play-btn {
 
 div#control-play-pause > button.control-pause-btn {
     background-image: url('../../img/pause-green.svg');
+}
+
+div#control-next {
+    grid-area: controlNextBtnArea;
 }
 
 div#control-next > button {
@@ -78,13 +92,14 @@ div#control-next > button {
 }
 
 #control-progress {
+    grid-area: controlProgressBarArea;
     display: grid;
     grid-template-columns: auto auto auto;
     grid-template-areas:
         'progressBar progressBar progressBar'
         'elapsed . duration';
-    margin-left: 10px;
     margin-top: 0.2rem;
+    touch-action: none;
 }
 
 #song-progressbar {
@@ -96,6 +111,7 @@ div#control-next > button {
     width: 100%;
     background-color: var(--btn-background-color);
     border-radius: 5px;
+    touch-action: none;
 }
 
 #song-progression {
@@ -113,11 +129,17 @@ div#control-next > button {
 #song-elapsed {
     grid-area: elapsed;
     justify-self: left;
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
 }
 
 #song-duration {
     grid-area: duration;
     justify-self: right;
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
 }
 
 #current-item-display {
