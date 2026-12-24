@@ -8,6 +8,7 @@ The main objectives of this MPD client are
 ## API
 * Player
 	* Player control (play, stop, pause, previous, next)
+	* Progressbar allowing navigation through a song.
 	* Get current status
 	* Volume control
 * Queue (current songs waiting for playing)
