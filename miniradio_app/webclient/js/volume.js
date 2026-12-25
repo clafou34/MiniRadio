@@ -1,4 +1,5 @@
 var volume_slider_using = false;
+var volume_date_last_change = new Date();
 
 // Settings global composant
 const control_volume_drop_down = document.getElementById('volume-drop-down');
@@ -48,7 +49,12 @@ function volumeSliderOnChange(parValue) {
 
 function volumeSliderOnInput(parValue) {
     volumeAdjustTrack();
-    volumeSetPlayerVolume(parValue);
+    // Change volume only if last change is not too recent for network trafic minimization 
+    const currentDate = new Date();
+    if((currentDate.getTime() - volume_date_last_change.getTime())>300) {
+        volumeSetPlayerVolume(parValue);
+        volume_date_last_change = currentDate;
+    }
 }
 
 /**

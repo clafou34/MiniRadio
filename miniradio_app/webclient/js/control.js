@@ -84,16 +84,16 @@ function controlProgressOnPointerDown(evt) {
 function controlBodyOnPointerUp(evt) {
     const var_position_in_second = controlCalculatePointerProgression(evt);
     if(control_progress_is_dragging) {
-        control_progress_is_dragging = false;
         controlSetPosition(var_position_in_second);
+        control_progress_is_dragging = false;
     }
 }
 
 function controlBodyOnPointerLeave(evt) {
     const var_position_in_second = controlCalculatePointerProgression(evt);
     if(control_progress_is_dragging) {
-        control_progress_is_dragging = false;
         controlSetPosition(var_position_in_second);
+        control_progress_is_dragging = false;
     }
 }
 
